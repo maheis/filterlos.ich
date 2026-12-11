@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../ai_progress_view.dart';
@@ -217,9 +217,7 @@ class _TimelinePageState extends State<TimelinePage>
         timelineRows.add(_TimelineRow.header(day, count));
       }
       timelineRows.add(
-        item.entry != null
-            ? _TimelineRow.entry(item.entry!)
-            : _TimelineRow.chat(item.chat!),
+        _TimelineRow.entry(item.entry),
       );
     }
     return Scaffold(
